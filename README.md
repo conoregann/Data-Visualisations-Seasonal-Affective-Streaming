@@ -1,69 +1,40 @@
 # Seasonal Affective Streaming
 
-An independent data visualisation project exploring whether seasonal change appears in Spotify listening patterns. The analysis compares Spotify Top 200 tracks from 2021-2022 across Northern and Southern Hemisphere countries, using weighted audio-feature summaries to test whether local winters and summers are reflected in musical mood.
+Does the music people stream change with the seasons? This Quarto and R report compares Spotify Top 200 tracks from 2021 to 2022 across Northern and Southern Hemisphere countries.
 
-The central idea is simple: culture sets each country's baseline listening mood, while geography appears to shape the size and timing of its seasonal swing.
+**[Read the report](https://conoregann.github.io/Data-Visualisations-Seasonal-Affective-Streaming/)**
 
-## View The Report
+The main finding: culture sets each country's baseline mood, while geography appears to shape the size and timing of its seasonal swing.
 
-Open the rendered report directly from this repository:
+## Method
 
-- `seasonal-affective-streaming.html`
+- Track data is summarised by country and week, weighted by streams.
+- Christmas and New Year are removed, so holiday music doesn't distort winter.
+- Mood is measured with Spotify's valence, energy and acousticness scores.
+- Charts include heatmaps, an interactive time series, a summer and winter comparison, a map and a latitude regression.
 
-If GitHub Pages is enabled, `index.html` redirects to the report automatically.
+## Reproduce
 
-## Project Outputs
+1. Install R and [Quarto](https://quarto.org), then the packages:
 
-- `seasonal-affective-streaming.qmd` contains the full Quarto analysis.
-- `seasonal-affective-streaming.html` is the rendered self-contained report.
-- `index.html` redirects to the rendered report for GitHub Pages.
+   ```r
+   install.packages(c("tidyverse", "lubridate", "hexbin", "plotly", "crosstalk",
+     "htmltools", "ggrepel", "sf", "rnaturalearth", "rnaturalearthdata"))
+   ```
 
-## Highlights
+2. Add the dataset as described in [Data](Data/README.md). It is too large to commit.
+3. Render the report:
 
-- Cleans and aggregates track-level Spotify chart data into country-week summaries.
-- Compares Northern and Southern Hemisphere seasonal patterns.
-- Uses stream-weighted averages so higher-streamed tracks have more influence.
-- Removes the Christmas/New Year period to reduce holiday music distortion.
-- Builds exploratory and explanatory visualisations including:
-  - country valence distributions
-  - seasonal audio feature comparisons
-  - monthly heatmaps
-  - an interactive hemisphere time-series chart
-  - a summer-vs-winter dumbbell plot
-  - a choropleth seasonal swing map
-  - a latitude regression chart
+   ```sh
+   quarto render seasonal-affective-streaming.qmd
+   ```
 
-## Data
+## Files
 
-The raw dataset is intentionally not committed because it is large. To reproduce the report, place the Spotify CSV at:
+| File | Purpose |
+| --- | --- |
+| `seasonal-affective-streaming.qmd` | Analysis and text. Edit this one |
+| `seasonal-affective-streaming.html` | Rendered report, committed for GitHub Pages |
+| `index.html` | Redirects to the report |
 
-```text
-Data/spotify_data.csv
-```
-
-The expected columns include `country`, `week`, `streams`, `valence`, `energy`, and `acousticness`.
-
-## Reproducing The Report
-
-Install the required R packages:
-
-```r
-install.packages(c(
-  "tidyverse",
-  "lubridate",
-  "hexbin",
-  "plotly",
-  "crosstalk",
-  "htmltools",
-  "ggrepel",
-  "sf",
-  "rnaturalearth",
-  "rnaturalearthdata"
-))
-```
-
-Render the Quarto file:
-
-```bash
-quarto render seasonal-affective-streaming.qmd
-```
+[Security](SECURITY.md) · [MIT licence](LICENSE), which covers the code and text but not the Spotify data

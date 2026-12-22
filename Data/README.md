@@ -1,10 +1,5 @@
 # Data
 
-Place the raw Spotify dataset here as:
+Save the Spotify charts dataset here as `spotify_data.csv`. Git ignores it because of its size.
 
-```text
-spotify_data.csv
-```
-
-The CSV is excluded from Git because it is too large for a normal GitHub repository. The report expects this path when reproducing the analysis locally.
-
+The report needs at least these columns: `country`, `week`, `streams`, `valence`, `energy` and `acousticness`.
